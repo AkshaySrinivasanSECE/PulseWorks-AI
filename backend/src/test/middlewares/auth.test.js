@@ -30,7 +30,7 @@ describe("Testing Authentication requirement middleware",()=>{
     test('Auth token is invalid',()=>{
          req={
            headers:{
-            authorization:"dharundharun"
+            authorization:"akshayakshay"
            }
        }
         requireAuth(req,res,next);
@@ -44,7 +44,7 @@ describe("Testing Authentication requirement middleware",()=>{
      test('Auth token structure is valid but token is invalid',()=>{
          req={
         headers:{
-            authorization:"Bearer dharundharun"
+            authorization:"Bearer akshayakshay"
         }
       }
         requireAuth(req,res,next);
