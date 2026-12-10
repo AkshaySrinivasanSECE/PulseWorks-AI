@@ -52,10 +52,11 @@ describe("Test based API calls/path",()=>{
         });
 
     expect(response.status).toBe(400);
-    expect(response.body.error).toBeDefined(); 
+    expect(response.body.message).toBeDefined();
 });
 
 
 
 }
 )
+afterAll(() => mongoose.disconnect());

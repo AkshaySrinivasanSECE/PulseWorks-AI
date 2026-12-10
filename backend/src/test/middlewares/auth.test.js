@@ -1,3 +1,4 @@
+import jwt from "jsonwebtoken";
 import requireAuth from "../../middlewares/auth.js";
 import{expect, test, describe, beforeAll, jest} from "@jest/globals"
 
@@ -53,7 +54,7 @@ describe("Testing Authentication requirement middleware",()=>{
     })
 
     test('Auth token  is valid',()=>{
-        let token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjEyMmM5YjczYzZjYzc0YzY1ZTU3ZGYiLCJyb2xlIjoibWVtYmVyIiwiaWF0IjoxNzk2NzIzMjk5LCJleHAiOjE3OTY4MDk2OTl9.sPRXnWp1ssFW3cHSKg2UMAjxUu0mDaNPiQFpXYGdf10"
+        let token=jwt.sign({userId:"6b122c9b73c6cc74c65e57df",role:"member"}, process.env.JWT_SECRET || "some-random-long-string", {expiresIn:"1h"});
 
          req={
             headers:{
