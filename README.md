@@ -1,5 +1,21 @@
 # PulseWorks AI
 
+## Production deployment
+
+The frontend is configured for Vercel; `render.yaml` configures the Node.js backend on Render.
+
+1. Push this repository to GitHub.
+2. In Render, create a Blueprint from this repository using `render.yaml`. Supply a MongoDB Atlas `MONGO_URL`, your frontend origin as `FRONTEND_URL`, and the Gemini and Cloudinary credentials when prompted. The blueprint generates `JWT_SECRET`. Review the service plan before creating it.
+3. Wait for the API deployment and verify `https://YOUR-BACKEND/api/health`.
+4. In Vercel, import this repository, select `frontend` as the Root Directory and Vite as the framework. Use `npm run build` and output directory `dist`.
+5. Add `VITE_API_URL=https://YOUR-BACKEND` (without `/api`) to the Vercel production environment, then deploy. This variable is public; never place secrets in a `VITE_` variable.
+6. Update Render's `FRONTEND_URL` to the exact Vercel origin, with no trailing slash, and redeploy the backend. This allows Socket.IO connections from the deployed frontend.
+7. Verify registration, login, task creation, page refresh on a nested route, and real-time updates between two browser windows.
+
+Local development continues to use `http://localhost:3000`. For a different local API, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_URL`. Changing this variable in Vercel requires a new frontend deployment.
+
+The hosted backend starts with `node src/server.js`; secrets come from the host environment, so a deployed `.env` file is unnecessary.
+
 ## Requirements
 - Node.js (LTS)
 - MongoDB Community Server running locally, or a MongoDB Atlas connection string

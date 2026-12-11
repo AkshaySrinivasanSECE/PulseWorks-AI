@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../api";
 import { Link, useParams } from "react-router";
 
-const API_URL = "http://localhost:3000/api/tasks";
+const API_URL = "/api/tasks";
 
 const statusClass = {
   "To do": "bg-[#5d6970]",
