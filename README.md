@@ -27,7 +27,7 @@ For local MongoDB, make sure the MongoDB service is running. The backend connect
 
 The database and collections are created automatically when the first records are saved.
 
-For MongoDB Atlas, set `MONGO_URI` in your terminal before starting the backend. Do not commit your Atlas password or connection string to Git.
+For MongoDB Atlas, set `MONGO_URL` in your terminal or `backend/.env` before starting the backend. Do not commit your Atlas password or connection string to Git.
 
 ## 2. Start the backend
 Open a terminal:

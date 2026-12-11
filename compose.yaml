@@ -8,6 +8,8 @@ services:
 
 
    backend:
+      env_file:
+        - ./backend/.env
       build:
         context: ./backend
       container_name: pulseworks-backend

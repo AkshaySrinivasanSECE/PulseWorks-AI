@@ -69,13 +69,20 @@ app.get("/", (req, res) => {
   res.json({ name: "PulseWorks AI API", status: "running" });
 });
 
-mongoose.connect(process.env.MONGO_URL)
+const mongoUrl = process.env.MONGO_URL || process.env.MONGO_URI;
+if (!mongoUrl) {
+  logger.error("MongoDB configuration missing: set MONGO_URL in backend/.env or the hosting environment.");
+  process.exit(1);
+}
+
+mongoose.connect(mongoUrl)
   .then(() => {
     logger.info(`MongoDB connected to database: ${mongoose.connection.name}`);
     server.listen(PORT, () => logger.info(`server running at http://localhost:${PORT}`));
   })
   .catch((error) => {
-    logger.error("MongoDB connection failed:", error.message);
+    const message = String(error.message).replace(/mongodb(?:\+srv)?:\/\/[^\s'"<>]+/gi, "[MongoDB URI redacted]");
+    logger.error(`MongoDB connection failed (${error.name}): ${message}`);
     process.exit(1);
   });
 
