@@ -1,7 +1,5 @@
 import axios from "axios";
-
-
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:3000" : window.location.origin)).replace(/\/+$/, "");
+export const API_BASE_URL = import.meta.env.VITE_API_URL;
 const api=axios.create({baseURL: API_BASE_URL})
 
 api.interceptors.request.use((config)=>{
