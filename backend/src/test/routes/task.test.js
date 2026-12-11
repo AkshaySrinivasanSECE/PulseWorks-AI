@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import taskRouter from "../../routes/tasks.js"
 import requireAuth from "../../middlewares/auth.js";
-import {describe} from "@jest/globals"
+import {describe, beforeAll} from "@jest/globals"
 // import {MongoMemoryServer } from "mongodb-memory-server"
 import request from "supertest"
 import jwt, { JsonWebTokenError } from "jsonwebtoken";
@@ -19,13 +19,13 @@ app.use("/api/tasks",requireAuth,taskRouter);
 
 // const dbURI=mongodb.getUri();
 
-mongoose.connect("mongodb://127.0.0.1:27017/pulseworks");
+beforeAll(() => mongoose.connect(process.env.MONGO_URL || "mongodb://127.0.0.1:27017/pulseworks_test"), 30000);
 
  let owner="6b122c9b73c6cc74c65e57df";
 
 const token=jwt.sign(
     {userId:owner, role:"Member"},
-    "some-random-long-string",
+    process.env.JWT_SECRET || "some-random-long-string",
     {expiresIn:"1d" }
 );
 
